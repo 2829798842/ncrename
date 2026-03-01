@@ -1,0 +1,50 @@
+# ============================================================
+# NapCat 群友批量改名工具 - 配置文件
+# ============================================================
+
+[napcat]
+# NapCat 正向 WebSocket 地址
+# 在 NapCat 设置中启用"正向 WebSocket 服务"，默认端口 3001
+ws_url = "ws://127.0.0.1:3001"
+
+# 访问令牌（如果在 NapCat 中设置了 token，此处需要填写一致）
+# 留空表示不使用 token
+access_token = ""
+
+[target]
+# 目标群号（必填）
+group_id = 123456789
+
+[rename]
+# 新群名片（改名后的名称）
+# 支持占位符:
+#   {original_card} - 原群名片
+#   {original_nick} - 原 QQ 昵称
+#   {qq}             - QQ 号
+# 示例:
+#   "【已认证】{original_card}"  → 在原群名片前加前缀
+#   "{original_nick}"           → 将群名片重置为 QQ 昵称
+new_card = "{original_nick}"
+
+# 匹配模式，决定哪些群友会被选中:
+#   "all"      - 选择所有群友（一键全选）
+#   "exact"    - 群名片或昵称精确匹配 keywords 中的任一关键词
+#   "contains" - 群名片或昵称 **包含** keywords 中的任一关键词
+match_mode = "all"
+
+# 匹配关键词列表（仅在 match_mode 为 "exact" 或 "contains" 时生效）
+keywords = ["关键词1", "关键词2"]
+
+# 反转匹配（合规检测模式）
+# 设为 true 时，逻辑变为：
+#   先检测群名片是否"符合条件"（即匹配 keywords），
+#   如果 **不符合** → 则执行改名
+# 常见用法：检查群名片是否包含某些要求的字眼，不包含的就改掉
+# 设为 false 时，正常逻辑：匹配到的才改名
+invert_match = false
+
+# 是否排除自己（机器人账号）
+exclude_self = true
+
+# 是否排除管理员和群主
+exclude_admin = false
